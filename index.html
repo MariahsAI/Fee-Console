@@ -139,7 +139,7 @@ th{font-size:13px!important;color:#9aa3b2!important}.strip span{font-size:13px!i
 </style>
 <div class="app">
 <aside class="side">
-  <div class="brand"><span class="logo">MX1</span><div><b>Mariah AI</b><small id="brandSub">Fee Console</small></div></div>
+  <div class="brand"><span class="logo">MX1</span><div><b>Mariah AI</b><small id="brandSub">Fee Console</small></div></div><button class="navbtn" id="navBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="acct">
     <div class="lab">Fee splitter</div>
     <div class="row"><span class="mut">Entity</span><span>MX1 Capital</span></div>
@@ -1840,7 +1840,63 @@ pre#code{background:rgba(0,0,0,.35)!important;border:1px solid var(--gb)!importa
 .seg button,.seg button:not(.pri):not(.tip):not(.icon){background:transparent!important;border:1px solid transparent!important;border-radius:999px!important;min-height:36px;padding:0 16px;font-size:14px;color:var(--mut);box-shadow:none!important;transition:background .15s,color .15s}
 .seg button:hover{color:var(--ink)}
 .seg button.on:not(.pri):not(.tip):not(.icon),.seg button[aria-selected="true"]:not(.pri):not(.tip):not(.icon){background:linear-gradient(180deg,rgba(78,168,222,.28),rgba(47,111,237,.22))!important;border-color:rgba(78,168,222,.45)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 4px 14px rgba(47,111,237,.25)!important}
+
+/* ---- responsive: tablet + phone ---- */
+html,body{overflow-x:hidden}
+.navbtn{display:none}
+img,svg,canvas{max-width:100%}
+.panel{min-width:0}
+@media(max-width:900px){
+ .side{position:sticky!important;top:0;z-index:40;padding:12px 16px!important;gap:0!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between;height:auto!important}
+ .brand{flex:1}
+ .navbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:44px;padding:0!important;border-radius:12px!important}
+ .nav{display:none!important;flex-basis:100%;flex-direction:column!important;overflow:visible!important;padding:10px 0 6px;max-height:calc(100vh - 80px);overflow-y:auto!important}
+ .side.open .nav{display:flex!important}
+ .side.open .grp{display:block!important;flex-basis:100%;margin-top:8px}
+ .nav a{flex:none;min-height:46px}
+ .seg{max-width:100%;overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none}
+ .seg::-webkit-scrollbar{display:none}
+ .seg button{flex:none;white-space:nowrap}
+}
+@media(max-width:760px){
+ .top{gap:12px!important}
+ .ttl{flex-basis:100%;min-width:0}
+ .ttl h1{font-size:26px!important}
+ #vSub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .top .btns{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;gap:8px!important;width:100%}
+ .top .btns .pick{grid-column:1/-1;width:100%}
+ .top .btns .pickb{width:100%!important;min-width:0!important;max-width:none!important}
+ .top .btns .pick{display:block!important}
+ #recBtn{justify-content:center}
+ .panel{padding:16px!important;border-radius:16px}
+ .lf,.lvbar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .lf>input,.lvbar>.seg,.lvbar>span{grid-column:1/-1}
+ .lf>*,.lvbar>*{width:100%;min-width:0;margin-left:0!important}
+ .lvbar>span{text-align:right}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+ .tile{min-height:auto;padding:12px!important}
+ .tile .v{font-size:22px!important;overflow-wrap:anywhere}
+ .menu{position:fixed!important;left:12px!important;right:12px!important;top:auto!important;min-width:0!important;max-width:none!important;margin-top:8px}
+ .mbox{width:100%!important;max-height:88vh}
+ .dpanel{width:100%!important}
+ .toast{left:12px;right:12px;bottom:12px;max-width:none}
+ table{font-size:14px}
+ .rules{grid-template-columns:minmax(0,1fr)!important}
+ .form,#icForm,#tmForm{grid-template-columns:minmax(0,1fr)!important}
+ .form>*{min-width:0}
+ .form button.pri,.form button[type=submit]{width:100%;justify-content:center}
+ pre#code{font-size:12px}
+}
+@media(max-width:340px){.tiles{grid-template-columns:minmax(0,1fr)!important}}
+.side .nav .livedot{flex:none!important;width:8px!important;height:8px!important;display:inline-block!important;flex-direction:row!important;padding:0!important;margin-left:auto}
 @media (prefers-reduced-transparency:reduce){.panel,.tile,.side,.menu,.mbox,.dpanel{-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
+<script>
+(()=>{const side=document.querySelector('.side'),b=document.getElementById('navBtn');if(!side||!b)return;
+const set=o=>{side.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+b.addEventListener('click',()=>set(!side.classList.contains('open')));
+document.getElementById('nav').addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
+</script>
 </body>
 </html>
